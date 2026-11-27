@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>POO — Herança em Java</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:#182e3b;background:#102936}body{display:flex;flex-direction:column}main{flex:1;min-height:0;display:grid;place-items:center;padding:12px}section{display:none;background:#fafcfb;width:min(100%,1500px);height:100%;overflow:auto;padding:clamp(18px,3vw,48px);border-radius:3px;box-shadow:0 10px 50px #0003}section.active{display:block}header{display:flex;justify-content:space-between;text-transform:uppercase;font-size:13px;font-weight:700;letter-spacing:2px;color:#18796f;border-bottom:1px solid #cddcd8;padding-bottom:12px}h1{font-size:clamp(30px,4vw,58px);letter-spacing:-.045em;line-height:1.04;margin:22px 0 10px;font-weight:750}h2{font-size:clamp(18px,2vw,28px);margin:0 0 10px;color:#18796f}p{line-height:1.45;margin:8px 0}.lead{font-size:clamp(17px,1.7vw,25px);max-width:1100px;color:#405865;margin-bottom:24px}.grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin:14px 0}.grid>*{flex:1 1 180px;min-width:0}figure{margin:0 0 12px;overflow:auto;max-width:100%}figcaption{font-weight:750;font-size:17px;margin-bottom:7px;color:#183747;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}small{font-size:11px;font-weight:500;color:#667b83}table{border-collapse:collapse;width:100%;background:white;font-size:clamp(13px,1.45vw,21px);font-variant-numeric:tabular-nums;line-height:1.2}th,td{border:1px solid #a6b9bc;text-align:center;padding:4px 9px;white-space:nowrap}th{background:#d9e6e6;font-weight:750;color:#173a43}tbody tr:nth-child(even){background:#f0f5f4}td.hit,th.hit,tr.hit td{background:#bce9d6;color:#0c4c3d;font-weight:650}.output table{border:2px solid #18796f}.output th{background:#18796f;color:white}.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr) minmax(0,1fr);gap:22px;align-items:center;margin:24px 0}.arrow{text-align:center;color:#18796f}.arrow b{display:block;font-size:44px;font-weight:400}.formula{background:#eaf3f1;border-left:3px solid #18796f;padding:12px 14px;font-family:Cambria,Georgia,serif;font-size:clamp(16px,1.8vw,25px);line-height:1.5;overflow-wrap:anywhere;margin:8px 0;color:#153b42}.formula sub{font-size:.72em;vertical-align:sub}.arrow .formula{border:0;background:none;padding:0}aside{border-left:4px solid #d6a354;background:#f5efe3;padding:12px 16px;font-size:clamp(15px,1.45vw,20px);line-height:1.4;margin-top:18px}article{border-top:3px solid #18796f;padding:16px;background:#eef4f2;font-size:clamp(16px,1.6vw,23px)}.cover{margin-top:5vh}.cover>div{font-family:Georgia,serif;font-size:clamp(70px,13vw,190px);letter-spacing:.04em;color:#18796f}.cover span{color:#a1bdb6}.cover p{font-size:22px}.tree{width:min(75%,760px);height:250px;display:block;margin:auto}.chain{align-self:center}.empty{font-style:italic}ol{font-size:19px;line-height:1.5}nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;color:#dceae8}button,select{font:inherit;border:1px solid #66818a;background:#173b49;color:#fff;padding:8px 13px;border-radius:5px;cursor:pointer}button:hover{background:#28665f}select{max-width:45vw}#num{font-size:13px;white-space:nowrap} @media(max-width:800px){.flow{grid-template-columns:1fr;gap:4px}.arrow b{transform:rotate(90deg);font-size:28px}.grid>*{flex-basis:100%}nav{gap:4px;flex-wrap:wrap}button{padding:6px}section{padding:16px}.tree{width:100%}}@media print{@page{size:A4 landscape;margin:8mm}body,main{display:block;background:white;height:auto;padding:0}nav{display:none}section,section.active{display:block;height:auto;min-height:180mm;overflow:visible;box-shadow:none;break-after:page;padding:8mm}h1{font-size:32px}.lead,aside,article{font-size:14px}table{font-size:12px}th,td{padding:2px 5px}.formula{font-size:16px}.tree{height:150px}section:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+figure table{width:100%}th,td{padding:3px 7px} .grid figure{flex:1 1 260px} section .grid{gap:16px} section .formula{margin:7px 0} section h1{margin-top:16px} section .lead{margin-bottom:14px} section aside{margin-top:12px} @media(min-width:1000px){table{font-size:clamp(14px,1.25vw,19px)}}
+.code{flex:1 1 360px!important}pre{background:#eaf3f1;border-left:3px solid #18796f;padding:13px 15px;margin:0;overflow:auto;font:clamp(13px,1.35vw,20px)/1.42 Consolas,monospace;tab-size:4;color:#173a43} .uml{flex:1 1 360px!important;display:flex;justify-content:center;align-items:center} .uml svg{width:100%;max-width:1000px;max-height:53vh;font-family:Segoe UI,Arial,sans-serif;font-size:15px;overflow:visible} .grid .uml svg{max-height:48vh} article table{font-size:17px} @media print{pre{font-size:12px;white-space:pre-wrap}.uml svg{max-height:105mm}.grid .uml svg{max-height:95mm}}</style></head><body><main><section><header><span>Aula teórica e prática</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Herança<br/>em Java</h1><p class="lead">Da identificação de características comuns à implementação de hierarquias de classes.</p><div class="cover"><div style="font-size:clamp(55px,9vw,130px)">extends <span>△</span></div><p>Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas<br/>Instituto Federal do Piauí · Programação Orientada a Objetos<br/>2026/02 · Prof. Nairon S. Viana</p></div></section><section><header><span>Fundamentos</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Classe e objeto</h1><p class="lead">Uma classe descreve a estrutura e o comportamento de um tipo de objeto.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Produto" role="img" viewbox="0 0 800 162" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Produto</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62">- nome: String</text><text x="235.0" y="86">- preco: double</text><text x="235.0" y="116">+ Produto(nome: String, preco: double)</text><text x="235.0" y="140">+ exibir(): void</text></svg></figure><figure class="code"><figcaption>Produto.java</figcaption><pre><code>public class Produto {
+    private String nome;
+    private double preco;
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+    public void exibir() {
+        System.out.println(nome + ": " + preco);
+    }
+}</code></pre></figure></div><aside>Objeto: new Produto("Caderno", 20.0). Atributos representam estado; métodos representam comportamento.</aside></section><section><header><span>Fundamentos</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>O problema da repetição</h1><p class="lead">Uma instituição precisa representar alunos e professores.</p><div class="grid"><article><h2>Aluno</h2><p>Nome, idade, matrícula.</p><p>Apresentar-se e estudar.</p></article><article><h2>Professor</h2><p>Nome, idade, disciplina.</p><p>Apresentar-se e ensinar.</p></article></div><aside>Nome, idade e apresentação são comuns. Podemos concentrar essas características em uma classe Pessoa.</aside></section><section><header><span>Fundamentos</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Generalização e especialização</h1><p class="lead">Uma superclasse reúne características comuns; subclasses acrescentam características específicas.</p><figure class="uml"><svg aria-label="Diagrama UML: Pessoa" role="img" viewbox="0 0 800 407" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Pessoa</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># nome: String</text><text x="235.0" y="86"># idade: int</text><text x="235.0" y="116">+ Pessoa(nome: String, idade: int)</text><text x="235.0" y="140">+ apresentar(): void</text><path d="M200.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="25.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="26.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="200.0" y="269">Aluno</text><path d="M25.0 281h350 M25.0 311h350" stroke="#28545c"></path><text x="35.0" y="302">- matricula: String</text><text x="35.0" y="332">+ Aluno(nome: String, idade: int,</text><text x="35.0" y="356">    matricula: String)</text><text x="35.0" y="380">+ estudar(): void</text><path d="M600.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="425.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="426.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="600.0" y="269">Professor</text><path d="M425.0 281h350 M425.0 311h350" stroke="#28545c"></path><text x="435.0" y="302">- disciplina: String</text><text x="435.0" y="332">+ Professor(nome: String, idade: int,</text><text x="435.0" y="356">    disciplina: String)</text><text x="435.0" y="380">+ ensinar(): void</text><path d="M400.0 203V175" stroke="#28545c" stroke-width="2"></path><path d="M400.0 155l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><aside>A linha contínua com triângulo vazio aponta para a superclasse. Aluno é uma Pessoa; Professor é uma Pessoa.</aside></section><section><header><span>Fundamentos</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>O relacionamento é um</h1><p class="lead">Herança representa uma relação de especialização, não apenas uma forma de reutilizar código.</p><div class="grid"><article><h2>Herança · é um</h2><p>Carro é um Veículo.</p><p>Aluno é uma Pessoa.</p></article><article><h2>Associação · tem um</h2><p>Carro tem um Motor.</p><p>Aluno tem uma Matrícula (registro).</p></article></div><aside>Java permite apenas uma superclasse direta por classe, mas uma superclasse pode ter várias subclasses.</aside></section><section><header><span>UML</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Visibilidade dos membros</h1><p class="lead">Os símbolos antecedem os nomes dos atributos e operações no diagrama.</p><table><tr><th>UML</th><th>Java</th><th>Acesso</th></tr><tr><td>+</td><td>public</td><td>Qualquer código com acesso à classe</td></tr><tr><td>-</td><td>private</td><td>Interior da classe (caso usual)</td></tr><tr><td>#</td><td>protected</td><td>Mesmo pacote e subclasses, com regras de acesso</td></tr><tr><td>~</td><td>Sem modificador</td><td>Mesmo pacote</td></tr></table><div class="grid"><article><h2>Atributo</h2><p># nome: String</p></article><article><h2>Operação</h2><p>+ apresentar(): void</p></article></div><aside>Em UML, o tipo do atributo aparece após os dois-pontos. Construtores não possuem tipo de retorno.</aside></section><section><header><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>A superclasse Pessoa</h1><p class="lead">A classe pai declara os atributos e comportamentos compartilhados.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Pessoa" role="img" viewbox="0 0 800 162" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Pessoa</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># nome: String</text><text x="235.0" y="86"># idade: int</text><text x="235.0" y="116">+ Pessoa(nome: String, idade: int)</text><text x="235.0" y="140">+ apresentar(): void</text></svg></figure><figure class="code"><figcaption>Pessoa.java</figcaption><pre><code>public class Pessoa {
+    protected String nome;
+    protected int idade;
+
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+
+    public void apresentar() {
+        System.out.println(nome + ", " + idade + " anos");
+    }
+}</code></pre></figure></div><aside>protected permite que as subclasses acessem nome e idade, respeitando as regras de visibilidade de Java.</aside></section><section><header><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>A subclasse Aluno · extends</h1><p class="lead">A palavra reservada extends estabelece a herança entre as classes.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Pessoa" role="img" viewbox="0 0 800 407" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Pessoa</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># nome: String</text><text x="235.0" y="86"># idade: int</text><text x="235.0" y="116">+ Pessoa(nome: String, idade: int)</text><text x="235.0" y="140">+ apresentar(): void</text><path d="M400.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="269">Aluno</text><path d="M225.0 281h350 M225.0 311h350" stroke="#28545c"></path><text x="235.0" y="302">- matricula: String</text><text x="235.0" y="332">+ Aluno(nome: String, idade: int,</text><text x="235.0" y="356">    matricula: String)</text><text x="235.0" y="380">+ estudar(): void</text><path d="M400.0 203V175" stroke="#28545c" stroke-width="2"></path><path d="M400.0 155l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><figure class="code"><figcaption>Aluno.java</figcaption><pre><code>public class Aluno extends Pessoa {
+    private String matricula;
+
+    public Aluno(String nome, int idade, String matricula) {
+        super(nome, idade);
+        this.matricula = matricula;
+    }
+
+    public void estudar() {
+        System.out.println(nome + " está estudando.");
+    }
+}</code></pre></figure></div><aside>Aluno declara apenas seus próprios membros. O método apresentar() não precisa ser reescrito.</aside></section><section><header><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>A subclasse Professor</h1><p class="lead">Uma mesma superclasse pode ser especializada de maneiras diferentes.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Pessoa" role="img" viewbox="0 0 800 407" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Pessoa</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># nome: String</text><text x="235.0" y="86"># idade: int</text><text x="235.0" y="116">+ Pessoa(nome: String, idade: int)</text><text x="235.0" y="140">+ apresentar(): void</text><path d="M400.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="269">Professor</text><path d="M225.0 281h350 M225.0 311h350" stroke="#28545c"></path><text x="235.0" y="302">- disciplina: String</text><text x="235.0" y="332">+ Professor(nome: String, idade: int,</text><text x="235.0" y="356">    disciplina: String)</text><text x="235.0" y="380">+ ensinar(): void</text><path d="M400.0 203V175" stroke="#28545c" stroke-width="2"></path><path d="M400.0 155l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><figure class="code"><figcaption>Professor.java</figcaption><pre><code>public class Professor extends Pessoa {
+    private String disciplina;
+
+    public Professor(String nome, int idade, String disciplina) {
+        super(nome, idade);
+        this.disciplina = disciplina;
+    }
+
+    public void ensinar() {
+        System.out.println(nome + " ensina " + disciplina);
+    }
+}</code></pre></figure></div><aside>Professor reutiliza apresentar() e acrescenta ensinar().</aside></section><section><header><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Criando objetos e utilizando métodos</h1><p class="lead">Crie Pessoa.java, Aluno.java, Professor.java e Main.java no mesmo pacote.</p><div class="grid"><figure class="code"><figcaption>Main.java</figcaption><pre><code>public class Main {
+    public static void main(String[] args) {
+        Aluno ana = new Aluno("Ana", 20, "202601");
+        Professor rui = new Professor("Rui", 38, "POO");
+        ana.apresentar();
+        ana.estudar();
+        rui.apresentar();
+        rui.ensinar();
+    }
+}</code></pre></figure><figure class="code"><figcaption>Saída no console</figcaption><pre><code>Ana, 20 anos
+Ana está estudando.
+Rui, 38 anos
+Rui ensina POO</code></pre></figure></div><aside>O método apresentar() executa o código definido em Pessoa para cada objeto.</aside></section><section><header><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>O que existe em um objeto Aluno?</h1><p class="lead">O objeto possui estado definido pela superclasse e pela subclasse.</p><div class="grid"><article><h2>ana : Aluno</h2><table><tr><th>Atributo</th><th>Valor</th></tr><tr><td>nome</td><td>Ana</td></tr><tr><td>idade</td><td>20</td></tr><tr><td>matricula</td><td>202601</td></tr></table></article><article><h2>Métodos disponíveis</h2><p>apresentar() — definido em Pessoa</p><p>estudar() — definido em Aluno</p></article></div><aside>O objeto Aluno não contém um segundo objeto Pessoa separado: é uma única instância com estado da hierarquia.</aside></section><section><header><span>Visibilidade</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>protected · acesso na classe filha</h1><p class="lead">O modificador correto em Java é protected, representado por # na UML.</p><div class="grid"><figure class="code"><figcaption>Trecho de Aluno.java</figcaption><pre><code>public void estudar() {
+    System.out.println(nome + " está estudando.");
+}</code></pre></figure><article><h2>Por que funciona?</h2><p>nome foi declarado como protected em Pessoa. Aluno pode acessá-lo diretamente no contexto de sua própria instância.</p><p>Classes do mesmo pacote também podem acessar membros protected.</p></article></div><aside>Em outro pacote, a subclasse não pode acessar um membro protected por meio de uma referência arbitrária do tipo Pessoa.</aside></section><section><header><span>Visibilidade</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>private · preservando o encapsulamento</h1><p class="lead">A classe filha não acessa diretamente atributos privados da classe pai.</p><div class="grid"><figure class="code"><figcaption>Pessoa.java · versão alternativa</figcaption><pre><code>public class Pessoa {
+    private String nome;
+    public Pessoa(String nome) {
+        this.nome = nome;
+    }
+    public String getNome() {
+        return nome;
+    }
+}</code></pre></figure><figure class="code"><figcaption>Aluno.java · versão alternativa</figcaption><pre><code>public class Aluno extends Pessoa {
+    public Aluno(String nome) {
+        super(nome);
+    }
+    public void estudar() {
+        // System.out.println(nome); // Erro
+        System.out.println(getNome());
+    }
+}</code></pre></figure></div><aside>O estado privado continua existindo no objeto; o acesso ocorre por operações disponibilizadas pela superclasse. Prefira atributos privados quando possível.</aside></section><section><header><span>Construtores</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Construtor da classe filha</h1><p class="lead">Construtores não são herdados. A inicialização da superclasse faz parte da construção do objeto.</p><div class="grid"><figure class="code"><figcaption>Pessoa.java · trecho</figcaption><pre><code>public Pessoa(String nome, int idade) {
+    this.nome = nome;
+    this.idade = idade;
+}</code></pre></figure><figure class="code"><figcaption>Aluno.java · trecho</figcaption><pre><code>public Aluno(String nome, int idade,
+             String matricula) {
+    super(nome, idade);
+    this.matricula = matricula;
+}</code></pre></figure></div><aside>super(nome, idade) chama o construtor de Pessoa; this.matricula inicializa o atributo declarado em Aluno.</aside></section><section><header><span>Construtores</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>A sequência de inicialização</h1><p class="lead">Observe a construção de new Aluno("Ana", 20, "202601").</p><div class="grid"><article><h2>1 · Pessoa</h2><p>super("Ana", 20)</p><p>nome = Ana<br/>idade = 20</p></article><article><h2>2 · Aluno</h2><p>this.matricula = "202601"</p></article><article><h2>3 · Objeto pronto</h2><p>ana.apresentar()</p><p>ana.estudar()</p></article></div><aside>Nos exemplos, usamos super(...) no início do construtor, forma compatível também com versões anteriores de Java.</aside></section><section><header><span>Construtores</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>E se não escrevermos super()?</h1><p class="lead">Quando não há chamada explícita a outro construtor, Java insere uma chamada a super() sem argumentos.</p><div class="grid"><figure class="code"><figcaption>Exemplo que não compila</figcaption><pre><code>public class Aluno extends Pessoa {
+    public Aluno(String nome, int idade) {
+        // super() implícito: Pessoa não possui
+        // construtor sem argumentos.
+    }
+}</code></pre></figure><figure class="code"><figcaption>Correção</figcaption><pre><code>public class Aluno extends Pessoa {
+    public Aluno(String nome, int idade) {
+        super(nome, idade);
+    }
+}</code></pre></figure></div><aside>Considerando Pessoa com apenas o construtor parametrizado dos exemplos anteriores, a primeira versão falha na compilação.</aside></section><section><header><span>Sobrescrita</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Sobrecarga não é sobrescrita</h1><p class="lead">Na sobrescrita (overriding), a subclasse redefine um método de instância herdado com assinatura correspondente.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Pessoa" role="img" viewbox="0 0 800 383" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Pessoa</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># nome: String</text><text x="235.0" y="86"># idade: int</text><text x="235.0" y="116">+ Pessoa(nome: String, idade: int)</text><text x="235.0" y="140">+ apresentar(): void</text><path d="M400.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="126" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="269">Aluno</text><path d="M225.0 281h350 M225.0 311h350" stroke="#28545c"></path><text x="235.0" y="332">+ Aluno(nome: String, idade: int)</text><text x="235.0" y="356">+ apresentar(): void</text><path d="M400.0 203V175" stroke="#28545c" stroke-width="2"></path><path d="M400.0 155l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><figure class="code"><figcaption>Aluno.java · versão alternativa</figcaption><pre><code>public class Aluno extends Pessoa {
+    public Aluno(String nome, int idade) {
+        super(nome, idade);
+    }
+    @Override
+    public void apresentar() {
+        super.apresentar();
+        System.out.println("Sou aluno.");
+    }
+}</code></pre></figure></div><aside>super.apresentar() chama a implementação da classe pai. @Override ajuda o compilador a verificar a sobrescrita.</aside></section><section><header><span>Sobrescrita</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Comparando os dois conceitos</h1><p class="lead">Observe o que muda em cada situação.</p><table><tr><th>Característica</th><th>Sobrecarga</th><th>Sobrescrita</th></tr><tr><td>Nome</td><td>Igual</td><td>Igual</td></tr><tr><td>Parâmetros</td><td>Lista diferente</td><td>Assinatura correspondente</td></tr><tr><td>Herança</td><td>Não é obrigatória</td><td>Necessária neste contexto</td></tr><tr><td>Exemplo</td><td>enviar(String, String)</td><td>apresentar()</td></tr></table><div class="grid"><figure class="code"><figcaption>Trecho de main</figcaption><pre><code>Aluno ana = new Aluno("Ana", 20);
+ana.apresentar();</code></pre></figure><figure class="code"><figcaption>Saída no console</figcaption><pre><code>Ana, 20 anos
+Sou aluno.</code></pre></figure></div><aside>Neste exemplo, utilize a versão de Aluno do slide anterior.</aside></section><section><header><span>Sobrecarga</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Sobrecarga na hierarquia</h1><p class="lead">Uma subclasse pode acrescentar uma nova assinatura a um método herdado.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Notificacao" role="img" viewbox="0 0 800 335" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="102" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Notificacao</text><path d="M225.0 41h350 M225.0 71h350" stroke="#28545c"></path><text x="235.0" y="92">+ enviar(mensagem: String): void</text><path d="M400.0 197V155H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="126" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="197"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="198"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="221">NotificacaoEmail</text><path d="M225.0 233h350 M225.0 263h350" stroke="#28545c"></path><text x="235.0" y="284">+ enviar(mensagem: String,</text><text x="235.0" y="308">    destinatario: String): void</text><path d="M400.0 155V127" stroke="#28545c" stroke-width="2"></path><path d="M400.0 107l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><figure class="code"><figcaption>Notificacao.java</figcaption><pre><code>public class Notificacao {
+    public void enviar(String mensagem) {
+        System.out.println(mensagem);
+    }
+}</code></pre></figure><figure class="code"><figcaption>NotificacaoEmail.java</figcaption><pre><code>public class NotificacaoEmail extends Notificacao {
+    public void enviar(String mensagem,
+                       String destinatario) {
+        System.out.println(destinatario + ": " + mensagem);
+    }
+}</code></pre></figure></div><aside>NotificacaoEmail possui duas assinaturas acessíveis de enviar().</aside></section><section><header><span>Sobrecarga</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Utilizando as duas assinaturas</h1><p class="lead">O objeto da classe filha pode chamar tanto a versão herdada quanto a versão especializada.</p><div class="grid"><figure class="code"><figcaption>Trecho de main</figcaption><pre><code>NotificacaoEmail n = new NotificacaoEmail();
+n.enviar("Aula confirmada");
+n.enviar("Aula confirmada", "ana@email.com");</code></pre></figure><figure class="code"><figcaption>Saída no console</figcaption><pre><code>Aula confirmada
+ana@email.com: Aula confirmada</code></pre></figure></div><aside>O primeiro método é definido em Notificacao; o segundo em NotificacaoEmail.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Contas bancárias</h1><p class="lead">O banco oferece conta corrente com limite de crédito e conta poupança com rendimento.</p><div class="grid"><article><h2>Conta</h2>Saldo, depósito e saque até o saldo.</article><article><h2>ContaCorrente</h2>Permite sacar até o saldo mais o limite contratado.</article><article><h2>ContaPoupanca</h2>Não permite saldo negativo e possui taxa de juros.</article></div><aside>Considere saldo inicial, limite e taxa não negativos. Valores em double são usados para simplificar o exercício; sistemas financeiros reais exigem precisão decimal.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Diagrama de classes</h1><p class="lead">A mesma assinatura de sacar aparece na superclasse e nas subclasses.</p><figure class="uml"><svg style="max-height:55vh" viewbox="0 0 1000 510" xmlns="http://www.w3.org/2000/svg"><path d="M245 285V245H755V285 M500 245V213" fill="none" stroke="#28545c" stroke-width="2"></path><path d="M500 193l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path><rect fill="white" height="188" stroke="#28545c" stroke-width="2" width="400" x="300" y="5"></rect><rect fill="#d9e6e6" height="35" width="398" x="301" y="6"></rect><text font-weight="700" text-anchor="middle" x="500.0" y="30">Conta</text><path d="M300 41h400" stroke="#28545c"></path><text x="310" y="62"># saldo: double</text><path d="M300 69h400" stroke="#28545c"></path><text x="310" y="90">+ Conta(saldo: double)</text><text x="310" y="118">+ getSaldo(): double</text><text x="310" y="146">+ depositar(valor: double): void</text><text x="310" y="174">+ sacar(valor: double): boolean</text><rect fill="white" height="216" stroke="#28545c" stroke-width="2" width="480" x="5" y="285"></rect><rect fill="#d9e6e6" height="35" width="478" x="6" y="286"></rect><text font-weight="700" text-anchor="middle" x="245.0" y="310">ContaCorrente</text><path d="M5 321h480" stroke="#28545c"></path><text x="15" y="342">- limite: double</text><path d="M5 349h480" stroke="#28545c"></path><text x="15" y="370">+ ContaCorrente(saldo: double, limite: double)</text><text x="15" y="398">+ getDisponivel(): double</text><text x="15" y="426">+ getLimiteUtilizado(): double</text><text x="15" y="454">+ getLimiteDisponivel(): double</text><text x="15" y="482">+ sacar(valor: double): boolean</text><rect fill="white" height="160" stroke="#28545c" stroke-width="2" width="480" x="515" y="285"></rect><rect fill="#d9e6e6" height="35" width="478" x="516" y="286"></rect><text font-weight="700" text-anchor="middle" x="755.0" y="310">ContaPoupanca</text><path d="M515 321h480" stroke="#28545c"></path><text x="525" y="342">- taxaJuros: double</text><path d="M515 349h480" stroke="#28545c"></path><text x="525" y="370">+ ContaPoupanca(saldo: double, taxaJuros: double)</text><text x="525" y="398">+ renderJuros(): void</text><text x="525" y="426">+ sacar(valor: double): boolean</text></svg></figure><aside>O triângulo vazio aponta para Conta. A conta corrente redefine a regra; a poupança pode reutilizar a regra original.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Implementando Conta</h1><p class="lead">A regra geral não admite saque superior ao saldo.</p><figure class="code"><figcaption>Conta.java</figcaption><pre><code>public class Conta {
+    protected double saldo;
+
+    public Conta(double saldo) {
+        this.saldo = saldo;
+    }
+    public double getSaldo() {
+        return saldo;
+    }
+    public void depositar(double valor) {
+        if (valor &gt; 0) saldo += valor;
+    }
+    public boolean sacar(double valor) {
+        if (valor &lt;= 0 || valor &gt; saldo)
+            return false;
+        saldo -= valor;
+        return true;
+    }
+}</code></pre></figure><aside>O retorno boolean indica se o saque foi realizado. Um saque rejeitado não altera o saldo.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Implementando ContaCorrente</h1><p class="lead">A subclasse acrescenta limite e redefine sacar.</p><figure class="code"><figcaption>ContaCorrente.java</figcaption><pre><code>public class ContaCorrente extends Conta {
+    private double limite;
+
+    public ContaCorrente(double saldo, double limite) {
+        super(saldo);
+        this.limite = limite;
+    }
+    public double getDisponivel() {
+        return saldo + limite;
+    }
+    public double getLimiteUtilizado() {
+        return Math.max(0, -saldo);
+    }
+    public double getLimiteDisponivel() {
+        return limite - getLimiteUtilizado();
+    }
+    @Override
+    public boolean sacar(double valor) {
+        if (valor &lt;= 0 || valor &gt; getDisponivel())
+            return false;
+        saldo -= valor;
+        return true;
+    }
+}</code></pre></figure><aside>Saldo negativo representa crédito utilizado. O depósito herdado reduz automaticamente o limite utilizado.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Implementando ContaPoupanca</h1><p class="lead">A poupança possui rendimento, mas não possui limite.</p><figure class="code"><figcaption>ContaPoupanca.java</figcaption><pre><code>public class ContaPoupanca extends Conta {
+    private double taxaJuros;
+
+    public ContaPoupanca(double saldo, double taxaJuros) {
+        super(saldo);
+        this.taxaJuros = taxaJuros;
+    }
+    public void renderJuros() {
+        saldo += saldo * taxaJuros;
+    }
+    @Override
+    public boolean sacar(double valor) {
+        return super.sacar(valor);
+    }
+}</code></pre></figure><aside>A sobrescrita aqui delega ao método da superclasse para fins didáticos. Na prática, poderia simplesmente herdar sacar sem redefini-lo. A taxa 0.01 corresponde a 1% por aplicação.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Executando as duas subclasses</h1><p class="lead">Mesmo saldo inicial, mesma solicitação de saque, resultados diferentes.</p><div class="grid"><figure class="code"><figcaption>Principal.java</figcaption><pre><code>public class Principal {
+    public static void main(String[] args) {
+        ContaCorrente cc = new ContaCorrente(500, 300);
+        ContaPoupanca cp = new ContaPoupanca(500, 0.01);
+
+        System.out.println(cc.sacar(650));
+        System.out.println(cc.getSaldo());
+        System.out.println(cc.getLimiteUtilizado());
+        System.out.println(cc.getLimiteDisponivel());
+        System.out.println(cp.sacar(650));
+        System.out.println(cp.getSaldo());
+        cp.sacar(100);
+        cp.renderJuros();
+        System.out.println(cp.getSaldo());
+    }
+}</code></pre></figure><figure class="code"><figcaption>Saída esperada</figcaption><pre><code>true
+-150.0
+150.0
+150.0
+false
+500.0
+404.0</code></pre></figure></div><aside>O método chamado depende da implementação da classe do objeto. A poupança rende 1% após sacar R$ 100.</aside></section><section><header><span>Sobrescrita · sistema bancário</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Acompanhando saldo e limite</h1><p class="lead">Cada operação altera o estado somente quando aceita.</p><table><thead><tr><th>Operação na corrente</th><th>Saldo</th><th>Limite utilizado</th><th>Limite disponível</th></tr></thead><tbody><tr><td>Inicial</td><td>500</td><td>0</td><td>300</td></tr><tr><td>sacar(650)</td><td>-150</td><td>150</td><td>150</td></tr><tr><td>sacar(200) — rejeitado</td><td>-150</td><td>150</td><td>150</td></tr><tr><td>depositar(100)</td><td>-50</td><td>50</td><td>250</td></tr><tr><td>depositar(100)</td><td>50</td><td>0</td><td>300</td></tr></tbody></table><aside>Limite contratado não é saldo próprio. O saldo disponível para saque é saldo + limite.</aside></section><section><header><span>Exemplo integrado</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Locadora de veículos</h1><p class="lead">A locadora possui carros e motos. Todos os veículos possuem modelo e velocidade; cada tipo tem características próprias.</p><figure class="uml"><svg aria-label="Diagrama UML: Veiculo" role="img" viewbox="0 0 800 407" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="174" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Veiculo</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># modelo: String</text><text x="235.0" y="86"># velocidade: int</text><text x="235.0" y="116">+ Veiculo(modelo: String)</text><text x="235.0" y="140">+ acelerar(valor: int): void</text><text x="235.0" y="164">+ exibir(): void</text><path d="M200.0 269V227H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="126" stroke="#28545c" stroke-width="2" width="350" x="25.0" y="269"></rect><rect fill="#d9e6e6" height="35" width="348" x="26.0" y="270"></rect><text font-weight="700" text-anchor="middle" x="200.0" y="293">Carro</text><path d="M25.0 305h350 M25.0 335h350" stroke="#28545c"></path><text x="35.0" y="326">- portas: int</text><text x="35.0" y="356">+ Carro(modelo: String, portas: int)</text><text x="35.0" y="380">+ abrirPorta(): void</text><path d="M600.0 269V227H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="126" stroke="#28545c" stroke-width="2" width="350" x="425.0" y="269"></rect><rect fill="#d9e6e6" height="35" width="348" x="426.0" y="270"></rect><text font-weight="700" text-anchor="middle" x="600.0" y="293">Moto</text><path d="M425.0 305h350 M425.0 335h350" stroke="#28545c"></path><text x="435.0" y="326">- cilindradas: int</text><text x="435.0" y="356">+ Moto(modelo: String, cilindradas: int)</text><text x="435.0" y="380">+ exibirCilindradas(): void</text><path d="M400.0 227V199" stroke="#28545c" stroke-width="2"></path><path d="M400.0 179l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><aside>A velocidade inicial será zero. A operação acelerar acrescenta um valor positivo à velocidade.</aside></section><section><header><span>Exemplo integrado</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Implementando Veiculo</h1><p class="lead">A superclasse concentra as operações compartilhadas.</p><div class="grid"><figure class="uml"><svg aria-label="Diagrama UML: Veiculo" role="img" viewbox="0 0 800 186" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="174" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Veiculo</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># modelo: String</text><text x="235.0" y="86"># velocidade: int</text><text x="235.0" y="116">+ Veiculo(modelo: String)</text><text x="235.0" y="140">+ acelerar(valor: int): void</text><text x="235.0" y="164">+ exibir(): void</text></svg></figure><figure class="code"><figcaption>Veiculo.java</figcaption><pre><code>public class Veiculo {
+    protected String modelo;
+    protected int velocidade;
+    public Veiculo(String modelo) {
+        this.modelo = modelo;
+        this.velocidade = 0;
+    }
+    public void acelerar(int valor) {
+        if (valor &gt; 0) velocidade += valor;
+    }
+    public void exibir() {
+        System.out.println(modelo + ": " + velocidade + " km/h");
+    }
+}</code></pre></figure></div></section><section><header><span>Exemplo integrado</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Implementando Carro e Moto</h1><p class="lead">Cada subclasse inicializa o modelo por meio de super e seus próprios atributos por meio de this.</p><div class="grid"><figure class="code"><figcaption>Carro.java</figcaption><pre><code>public class Carro extends Veiculo {
+    private int portas;
+    public Carro(String modelo, int portas) {
+        super(modelo);
+        this.portas = portas;
+    }
+    public void abrirPorta() {
+        if (velocidade == 0) {
+            System.out.println("Porta aberta");
+        }
+    }
+}</code></pre></figure><figure class="code"><figcaption>Moto.java</figcaption><pre><code>public class Moto extends Veiculo {
+    private int cilindradas;
+    public Moto(String modelo, int cilindradas) {
+        super(modelo);
+        this.cilindradas = cilindradas;
+    }
+    public void exibirCilindradas() {
+        System.out.println(cilindradas + " cc");
+    }
+}</code></pre></figure></div><aside>Carro acessa velocidade, um atributo protected de Veiculo.</aside></section><section><header><span>Exemplo integrado</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Executando a locadora</h1><p class="lead">Crie os objetos e acompanhe as alterações de estado.</p><div class="grid"><figure class="code"><figcaption>Main.java</figcaption><pre><code>public class Main {
+    public static void main(String[] args) {
+        Carro carro = new Carro("Onix", 4);
+        Moto moto = new Moto("Fazer", 250);
+        carro.abrirPorta();
+        carro.acelerar(40);
+        moto.acelerar(25);
+        carro.exibir();
+        moto.exibir();
+        moto.exibirCilindradas();
+    }
+}</code></pre></figure><figure class="code"><figcaption>Saída no console</figcaption><pre><code>Porta aberta
+Onix: 40 km/h
+Fazer: 25 km/h
+250 cc</code></pre></figure></div></section><section><header><span>Atividade prática</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Sistema de biblioteca</h1><p class="lead">Uma biblioteca empresta livros e revistas. Modele a hierarquia e implemente as classes abaixo.</p><figure class="uml"><svg aria-label="Diagrama UML: Publicacao" role="img" viewbox="0 0 800 407" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="225.0" y="5"></rect><rect fill="#d9e6e6" height="35" width="348" x="226.0" y="6"></rect><text font-weight="700" text-anchor="middle" x="400.0" y="29">Publicacao</text><path d="M225.0 41h350 M225.0 95h350" stroke="#28545c"></path><text x="235.0" y="62"># titulo: String</text><text x="235.0" y="86"># ano: int</text><text x="235.0" y="116">+ Publicacao(titulo: String, ano: int)</text><text x="235.0" y="140">+ exibir(): void</text><path d="M200.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="25.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="26.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="200.0" y="269">Livro</text><path d="M25.0 281h350 M25.0 311h350" stroke="#28545c"></path><text x="35.0" y="302">- autor: String</text><text x="35.0" y="332">+ Livro(titulo: String, ano: int,</text><text x="35.0" y="356">    autor: String)</text><text x="35.0" y="380">+ exibirAutor(): void</text><path d="M600.0 245V203H400.0" fill="none" stroke="#28545c" stroke-width="2"></path><rect fill="#fff" height="150" stroke="#28545c" stroke-width="2" width="350" x="425.0" y="245"></rect><rect fill="#d9e6e6" height="35" width="348" x="426.0" y="246"></rect><text font-weight="700" text-anchor="middle" x="600.0" y="269">Revista</text><path d="M425.0 281h350 M425.0 311h350" stroke="#28545c"></path><text x="435.0" y="302">- edicao: int</text><text x="435.0" y="332">+ Revista(titulo: String, ano: int,</text><text x="435.0" y="356">    edicao: int)</text><text x="435.0" y="380">+ exibirEdicao(): void</text><path d="M400.0 203V175" stroke="#28545c" stroke-width="2"></path><path d="M400.0 155l-12 20h24Z" fill="white" stroke="#28545c" stroke-width="2"></path></svg></figure><aside>Implemente os construtores com super, os métodos específicos e o método compartilhado exibir().</aside></section><section><header><span>Atividade prática</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>Objetos e operações</h1><p class="lead">Utilize os dados abaixo para testar as classes. Acrescente uma sobrecarga de exibir que receba um prefixo String em Publicacao.</p><div class="grid"><article><h2>livro : Livro</h2><p>titulo = O Hobbit<br/>ano = 1937<br/>autor = J. R. R. Tolkien</p></article><article><h2>revista : Revista</h2><p>titulo = Ciência Hoje<br/>ano = 2026<br/>edicao = 120</p></article></div><aside>No main, execute exibir() para ambos, exibirAutor(), exibirEdicao() e exibir("Acervo"). Atualize o diagrama UML com a nova assinatura.</aside></section><section><header><span>Síntese</span><span>Programação Orientada a Objetos · 2026/02</span></header><h1>O que aprendemos?</h1><p class="lead">Herança permite organizar classes em hierarquias coerentes.</p><div class="grid"><article><h2>Modelagem</h2><p>Superclasse, subclasse, relação é um e generalização UML.</p></article><article><h2>Implementação</h2><p>extends, protected, construtores, this e super.</p></article><article><h2>Comportamento</h2><p>Métodos herdados, sobrecarga e distinção em relação à sobrescrita.</p></article></div><aside>Antes de criar uma hierarquia, verifique se a relação é realmente de especialização.</aside></section></main><nav aria-label="Navegação da apresentação"><button id="prev">← Anterior</button><span id="num"></span><select aria-label="Escolher tela"></select><button id="next">Próximo →</button><button id="full">Tela cheia</button><button id="print">Imprimir</button></nav><script>const slides=[...document.querySelectorAll('section')],sel=document.querySelector('select'),num=document.querySelector('#num');let i=0;slides.forEach((s,n)=>{let o=document.createElement('option');o.value=n;o.textContent=`${n+1} · ${s.querySelector('h1').textContent}`;sel.append(o)});function go(n){i=Math.min(slides.length-1,Math.max(0,n));slides.forEach((s,k)=>s.classList.toggle('active',i===k));slides[i].scrollTop=0;sel.value=i;num.textContent=`${i+1} / ${slides.length}`;document.querySelector('#prev').disabled=i===0;document.querySelector('#next').disabled=i===slides.length-1;location.hash='tela-'+(i+1)}sel.onchange=()=>go(+sel.value);document.querySelector('#prev').onclick=()=>go(i-1);document.querySelector('#next').onclick=()=>go(i+1);document.querySelector('#full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};document.querySelector('#print').onclick=()=>window.print();document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});go((Number(location.hash.replace('#tela-',''))||1)-1);</script></body></html>
