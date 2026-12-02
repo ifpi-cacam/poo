@@ -1,0 +1,270 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POO — Atividade prática: Sistema de vendas</title><style>*{box-sizing:border-box} :root{--ink:#172b42;--blue:#176ba0;--muted:#51677c;--line:#d9e3ec}body{margin:0;background:#e9eff5;color:var(--ink);font:clamp(15px,1.35vw,20px)/1.5 system-ui,sans-serif} .deck{max-width:1500px;margin:auto;padding:22px 32px 90px}.slide{display:none;background:#fff;min-height:calc(100vh - 112px);border:1px solid var(--line);border-radius:18px;padding:38px 52px;box-shadow:0 12px 40px #20394f12}.slide.active{display:block}.kicker{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--blue);font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:14px}h1{font-size:clamp(32px,4vw,60px);line-height:1.08;letter-spacing:-.035em;margin:28px 0 20px}h3{color:var(--blue)}p{margin:12px 0}.cover.active{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(125deg,#fff 55%,#e1eff9)}.cover h1{font-size:clamp(46px,7vw,98px);max-width:950px}.cover h1 span{color:var(--blue)}.cover .meta{margin-top:40px;color:var(--muted)}.note{background:#eff6fc;border-left:4px solid var(--blue);padding:16px 20px;margin:18px 0;border-radius:4px}.diagram,.scroll{overflow:auto}.diagram svg{width:100%;min-width:1100px;height:auto}.diagram{border:1px solid var(--line);border-radius:10px;padding:8px}table{border-collapse:collapse;width:100%;font-size:.88em;margin:15px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:#eaf2fa;color:#164d77}code{background:#edf2f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}li{margin:9px 0}nav{position:fixed;bottom:0;left:0;right:0;background:#f8fbfe;border-top:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:10}button,select{font:inherit;font-size:14px;border:1px solid #cad8e5;border-radius:8px;padding:9px 14px;background:white;color:var(--ink);cursor:pointer}button:disabled{opacity:.4;cursor:default}#next{background:#176ba0;color:white;border-color:#176ba0}#counter{font-size:14px;font-variant-numeric:tabular-nums}.progress{position:fixed;bottom:0;left:0;height:4px;background:#176ba0;z-index:11;transition:width .2s} @media(max-width:700px){.deck{padding:8px 8px 90px}.slide{padding:22px 18px;border-radius:10px}nav{gap:5px;padding:10px 5px}button,select{padding:8px;font-size:12px}select{max-width:125px}.print{display:none}}@media print{body{background:white}.deck{padding:0;max-width:none}.slide,.slide.active,.cover.active{display:block;min-height:0;border:0;box-shadow:none;padding:15px;break-before:page}.slide:first-child{break-before:auto}nav,.progress{display:none}.diagram svg{min-width:0}}</style></head><body><main class="deck"><section class="slide cover" id="tela-1"><div class="kicker"><span>Atividade prática</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Sistema de <span>vendas</span></h1><p>Herança, relacionamento entre objetos e implementação em Java.</p><p><strong>Valor: 1,5 pontos na próxima avaliação.</strong></p><div class="meta">Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas<br>Instituto Federal do Piauí · Programação Orientada a Objetos<br>2026/02 · Prof. Nairon S. Viana · 02/12/2026</div></section><section class="slide" id="tela-2"><div class="kicker"><span>Enunciado</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Contextualização</h1><p>Uma loja de eletrodomésticos e eletrônicos precisa registrar vendas realizadas para pessoas físicas e jurídicas. Cada produto possui nome, marca e preço base. Produtos de cozinha possuem potência e capacidade; dispositivos eletrônicos possuem resolução. Cada tipo de produto pode aplicar uma regra própria para determinar seu preço de venda.</p><p>Uma venda registra o cliente, a data e até dois itens. Cada item associa um produto a uma quantidade. O sistema deve calcular os valores, permitir a inclusão, consulta e remoção de itens e apresentar as informações da venda.</p><div class="note"><strong>Objetivo:</strong> implementar as classes do modelo em Java e executar os cenários descritos na classe Main. Não utilizar classes abstratas, interfaces, vetores, coleções ou estruturas de repetição. Todas as referências a objetos devem ser individuais.</div></section><section class="slide" id="tela-3"><div class="kicker"><span>Modelagem UML</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Diagrama de classes</h1><div class="diagram"><svg height="771pt" viewbox="0.00 0.00 825.00 771.00" width="825pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 767)">
+<title>G</title>
+<!-- Produto -->
+<g class="node" id="node1">
+<title>Produto</title>
+<polygon fill="#eff6ff" points="150,-268.5 150,-376.5 304,-376.5 304,-268.5 150,-268.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="227" y="-361.7">Produto</text>
+<polyline fill="none" points="150,-352.5 304,-352.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="159" y="-337.7"># nome: String</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="159" y="-325.7"># preco: double</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="159" y="-313.7"># marca: String</text>
+<polyline fill="none" points="150,-304.5 304,-304.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="159" y="-289.7">+ calculaPreco(): double</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="159" y="-277.7">+ mostraInformacoes(): void</text>
+</g>
+<!-- Cozinha -->
+<g class="node" id="node2">
+<title>Cozinha</title>
+<polygon fill="#eff6ff" points="172,-140.5 172,-200.5 272,-200.5 272,-140.5 172,-140.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="222" y="-185.7">Cozinha</text>
+<polyline fill="none" points="172,-176.5 272,-176.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="181" y="-161.7"># potencia: int</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="181" y="-149.7"># capacidade: int</text>
+</g>
+<!-- Produto&#45;&gt;Cozinha -->
+<g class="edge" id="edge1">
+<title>Produto-&gt;Cozinha</title>
+<path d="M224.89,-258.18C224.22,-238.18 223.52,-217.04 222.97,-200.65" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="221.39,-258.32 225.22,-268.19 228.39,-258.08 221.39,-258.32" stroke="#38516b"></polygon>
+</g>
+<!-- Dispositivo -->
+<g class="node" id="node3">
+<title>Dispositivo</title>
+<polygon fill="#eff6ff" points="330.5,-146.5 330.5,-194.5 421.5,-194.5 421.5,-146.5 330.5,-146.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="376" y="-179.7">Dispositivo</text>
+<polyline fill="none" points="330.5,-170.5 421.5,-170.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="339.5" y="-155.7"># resolucao: int</text>
+</g>
+<!-- Produto&#45;&gt;Dispositivo -->
+<g class="edge" id="edge2">
+<title>Produto-&gt;Dispositivo</title>
+<path d="M287.09,-261C310.34,-237.6 335.53,-212.24 353.14,-194.51" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="284.52,-258.63 279.95,-268.19 289.48,-263.57 284.52,-258.63" stroke="#38516b"></polygon>
+</g>
+<!-- Geladeira -->
+<g class="node" id="node4">
+<title>Geladeira</title>
+<polygon fill="#eff6ff" points="0,-12.5 0,-60.5 136,-60.5 136,-12.5 0,-12.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="68" y="-45.7">Geladeira</text>
+<polyline fill="none" points="0,-36.5 136,-36.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="9" y="-21.7">+ calculaPreco(): double</text>
+</g>
+<!-- Cozinha&#45;&gt;Geladeira -->
+<g class="edge" id="edge3">
+<title>Cozinha-&gt;Geladeira</title>
+<path d="M180.02,-133.52C152.91,-110.28 118.42,-80.72 94.92,-60.58" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="177.95,-136.35 187.82,-140.2 182.51,-131.04 177.95,-136.35" stroke="#38516b"></polygon>
+</g>
+<!-- Lavadora -->
+<g class="node" id="node5">
+<title>Lavadora</title>
+<polygon fill="#eff6ff" points="154,-12.5 154,-60.5 290,-60.5 290,-12.5 154,-12.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="222" y="-45.7">Lavadora</text>
+<polyline fill="none" points="154,-36.5 290,-36.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="163" y="-21.7">+ calculaPreco(): double</text>
+</g>
+<!-- Cozinha&#45;&gt;Lavadora -->
+<g class="edge" id="edge4">
+<title>Cozinha-&gt;Lavadora</title>
+<path d="M222,-130.19C222,-107.51 222,-79.77 222,-60.58" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="218.5,-130.2 222,-140.2 225.5,-130.2 218.5,-130.2" stroke="#38516b"></polygon>
+</g>
+<!-- Computador -->
+<g class="node" id="node6">
+<title>Computador</title>
+<polygon fill="#eff6ff" points="308,-0.5 308,-72.5 444,-72.5 444,-0.5 308,-0.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="376" y="-57.7">Computador</text>
+<polyline fill="none" points="308,-48.5 444,-48.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="317" y="-33.7">- processador: String</text>
+<polyline fill="none" points="308,-24.5 444,-24.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="317" y="-9.7">+ calculaPreco(): double</text>
+</g>
+<!-- Dispositivo&#45;&gt;Computador -->
+<g class="edge" id="edge5">
+<title>Dispositivo-&gt;Computador</title>
+<path d="M376,-136.03C376,-116.68 376,-92.37 376,-72.73" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="372.5,-136.2 376,-146.2 379.5,-136.2 372.5,-136.2" stroke="#38516b"></polygon>
+</g>
+<!-- TV -->
+<g class="node" id="node7">
+<title>TV</title>
+<polygon fill="#eff6ff" points="462,-0.5 462,-72.5 598,-72.5 598,-0.5 462,-0.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="530" y="-57.7">TV</text>
+<polyline fill="none" points="462,-48.5 598,-48.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="471" y="-33.7">- digital: boolean</text>
+<polyline fill="none" points="462,-24.5 598,-24.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="471" y="-9.7">+ calculaPreco(): double</text>
+</g>
+<!-- Dispositivo&#45;&gt;TV -->
+<g class="edge" id="edge6">
+<title>Dispositivo-&gt;TV</title>
+<path d="M411.04,-139.47C434.18,-119.63 464.61,-93.55 488.9,-72.73" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="408.49,-137.04 403.18,-146.2 413.05,-142.35 408.49,-137.04" stroke="#38516b"></polygon>
+</g>
+<!-- Item -->
+<g class="node" id="node8">
+<title>Item</title>
+<polygon fill="#eff6ff" points="322.5,-426.5 322.5,-534.5 475.5,-534.5 475.5,-426.5 322.5,-426.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="399" y="-519.7">Item</text>
+<polyline fill="none" points="322.5,-510.5 475.5,-510.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331.5" y="-495.7">- produto: Produto</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331.5" y="-483.7">- quantidade: int</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331.5" y="-471.7">- precoTotal: double</text>
+<polyline fill="none" points="322.5,-462.5 475.5,-462.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331.5" y="-447.7">+ calculaPreco(): double</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331.5" y="-435.7">+ retornaProduto(): Produto</text>
+</g>
+<!-- Item&#45;&gt;Produto -->
+<g class="edge" id="edge9">
+<title>Item-&gt;Produto</title>
+<path d="M331.02,-417.84C315.95,-404.17 300.1,-389.8 285.45,-376.51" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="331.4,-418.19 338.53,-419.26 340.29,-426.25 333.16,-425.18 331.4,-418.19" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="282.45" y="-379.51">1</text>
+</g>
+<!-- Venda -->
+<g class="node" id="node9">
+<title>Venda</title>
+<polygon fill="#eff6ff" points="425,-594.5 425,-762.5 573,-762.5 573,-594.5 425,-594.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="499" y="-747.7">Venda</text>
+<polyline fill="none" points="425,-738.5 573,-738.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-723.7">- data: Data</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-711.7">- cliente: Cliente</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-699.7">- item1: Item</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-687.7">- item2: Item</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-675.7">- precoTotal: double</text>
+<polyline fill="none" points="425,-666.5 573,-666.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-651.7">+ calculaTotal(): double</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-639.7">+ addItem(Item): boolean</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-627.7">+ removeItem(int): boolean</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-615.7">+ pesquisaItem(int): Item</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="434" y="-603.7">+ mostraVenda(): void</text>
+</g>
+<!-- Venda&#45;&gt;Item -->
+<g class="edge" id="edge10">
+<title>Venda-&gt;Item</title>
+<path d="M440.76,-584.06C435.44,-575.52 432,-570 432,-570 432,-570 425.8,-553.36 418.77,-534.51" fill="none" stroke="#38516b"></path>
+<polygon fill="#38516b" points="440.86,-584.21 447.42,-587.19 447.2,-594.39 440.64,-591.42 440.86,-584.21" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="444.5" y="-562">item1</text>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="410.27" y="-537.51">0..1</text>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="444.2" y="-586.39">1</text>
+</g>
+<!-- Venda&#45;&gt;Item -->
+<g class="edge" id="edge11">
+<title>Venda-&gt;Item</title>
+<path d="M465.44,-582.82C460.48,-568.82 457,-559 457,-559 457,-559 449.01,-548.33 438.97,-534.9" fill="none" stroke="#38516b"></path>
+<polygon fill="#38516b" points="465.48,-582.92 471.25,-587.24 469.49,-594.23 463.71,-589.91 465.48,-582.92" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="473.5" y="-562">item2</text>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="430.47" y="-537.9">0..1</text>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="466.49" y="-586.23">1</text>
+</g>
+<!-- Cliente -->
+<g class="node" id="node10">
+<title>Cliente</title>
+<polygon fill="#eff6ff" points="494,-426.5 494,-534.5 648,-534.5 648,-426.5 494,-426.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="571" y="-519.7">Cliente</text>
+<polyline fill="none" points="494,-510.5 648,-510.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-495.7"># nome: String</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-483.7"># endereco: Endereco</text>
+<polyline fill="none" points="494,-474.5 648,-474.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-459.7">+ mostraNome(): void</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-447.7">+ mostraEndereco(): void</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-435.7">+ mostraInformacoes(): void</text>
+</g>
+<!-- Venda&#45;&gt;Cliente -->
+<g class="edge" id="edge12">
+<title>Venda-&gt;Cliente</title>
+<path d="M533.74,-582.92C539.84,-566.32 545.99,-549.58 551.49,-534.62" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="533.67,-583.11 535.36,-590.13 529.53,-594.38 527.85,-587.37 533.67,-583.11" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="548.49" y="-537.62">1</text>
+</g>
+<!-- Data -->
+<g class="node" id="node14">
+<title>Data</title>
+<polygon fill="#eff6ff" points="512,-122.5 512,-218.5 630,-218.5 630,-122.5 512,-122.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="571" y="-203.7">Data</text>
+<polyline fill="none" points="512,-194.5 630,-194.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="521" y="-179.7">- dia: int</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="521" y="-167.7">- mes: int</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="521" y="-155.7">- ano: int</text>
+<polyline fill="none" points="512,-146.5 630,-146.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="521" y="-131.7">+ mostraData(): void</text>
+</g>
+<!-- Venda&#45;&gt;Data -->
+<g class="edge" id="edge13">
+<title>Venda-&gt;Data</title>
+<path d="M582.51,-602.18C620.45,-567.97 657,-535 657,-535 657,-535 817,-377 817,-377 817,-377 817,-268 817,-268 817,-268 703.03,-223.29 630.24,-194.74" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="582.28,-602.39 580.51,-609.37 573.37,-610.42 575.15,-603.43 582.28,-602.39" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="633.24" y="-197.74">1</text>
+</g>
+<!-- ClienteFisica -->
+<g class="node" id="node11">
+<title>ClienteFisica</title>
+<polygon fill="#eff6ff" points="322,-280.5 322,-364.5 476,-364.5 476,-280.5 322,-280.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="399" y="-349.7">ClienteFisica</text>
+<polyline fill="none" points="322,-340.5 476,-340.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331" y="-325.7">- dataNasc: Data</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331" y="-313.7">- cpf: String</text>
+<polyline fill="none" points="322,-304.5 476,-304.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="331" y="-289.7">+ mostraInformacoes(): void</text>
+</g>
+<!-- Cliente&#45;&gt;ClienteFisica -->
+<g class="edge" id="edge7">
+<title>Cliente-&gt;ClienteFisica</title>
+<path d="M504.65,-419.33C484.51,-401.06 462.85,-381.41 444.42,-364.69" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="502.53,-422.12 512.29,-426.25 507.23,-416.94 502.53,-422.12" stroke="#38516b"></polygon>
+</g>
+<!-- ClienteJuridica -->
+<g class="node" id="node12">
+<title>ClienteJuridica</title>
+<polygon fill="#eff6ff" points="494,-280.5 494,-364.5 648,-364.5 648,-280.5 494,-280.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="571" y="-349.7">ClienteJuridica</text>
+<polyline fill="none" points="494,-340.5 648,-340.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-325.7">- dataCriacao: Data</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-313.7">- cnpj: String</text>
+<polyline fill="none" points="494,-304.5 648,-304.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="503" y="-289.7">+ mostraInformacoes(): void</text>
+</g>
+<!-- Cliente&#45;&gt;ClienteJuridica -->
+<g class="edge" id="edge8">
+<title>Cliente-&gt;ClienteJuridica</title>
+<path d="M571,-416.17C571,-398.82 571,-380.46 571,-364.69" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="567.5,-416.25 571,-426.25 574.5,-416.25 567.5,-416.25" stroke="#38516b"></polygon>
+</g>
+<!-- Endereco -->
+<g class="node" id="node13">
+<title>Endereco</title>
+<polygon fill="#eff6ff" points="666.5,-274.5 666.5,-370.5 807.5,-370.5 807.5,-274.5 666.5,-274.5" stroke="#365779"></polygon>
+<text font-family="Arial" font-size="11.00" text-anchor="middle" x="737" y="-355.7">Endereco</text>
+<polyline fill="none" points="666.5,-346.5 807.5,-346.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="675.5" y="-331.7">- rua: String</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="675.5" y="-319.7">- bairro: String</text>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="675.5" y="-307.7">- num: int</text>
+<polyline fill="none" points="666.5,-298.5 807.5,-298.5 " stroke="#365779"></polyline>
+<text font-family="Arial" font-size="11.00" text-anchor="start" x="675.5" y="-283.7">+ mostraEndereco(): void</text>
+</g>
+<!-- Cliente&#45;&gt;Endereco -->
+<g class="edge" id="edge14">
+<title>Cliente-&gt;Endereco</title>
+<path d="M636.83,-417.64C653.53,-401.94 671.2,-385.33 686.98,-370.51" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="636.41,-418.03 634.78,-425.06 627.66,-426.25 629.3,-419.23 636.41,-418.03" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="683.98" y="-373.51">1</text>
+</g>
+<!-- ClienteFisica&#45;&gt;Data -->
+<g class="edge" id="edge15">
+<title>ClienteFisica-&gt;Data</title>
+<path d="M455.64,-272.1C475.4,-254.88 497.49,-235.6 517.02,-218.57" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="455.5,-272.23 453.61,-279.19 446.46,-280.11 448.35,-273.16 455.5,-272.23" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="514.02" y="-221.57">1</text>
+</g>
+<!-- ClienteJuridica&#45;&gt;Data -->
+<g class="edge" id="edge16">
+<title>ClienteJuridica-&gt;Data</title>
+<path d="M571,-268.09C571,-251.92 571,-234.29 571,-218.57" fill="none" stroke="#38516b"></path>
+<polygon fill="none" points="571,-268.11 575,-274.11 571,-280.11 567,-274.11 571,-268.11" stroke="#38516b"></polygon>
+<text font-family="Arial" font-size="10.00" text-anchor="middle" x="568" y="-221.57">1</text>
+</g>
+</g>
+</svg>
+</div><p class="meta">Notação: + público, - privado, # protegido. Os construtores e métodos de acesso necessários devem ser implementados, embora omitidos do diagrama para facilitar a leitura. Cada extremidade item1/item2 representa uma referência distinta.</p></section><section class="slide" id="tela-4"><div class="kicker"><span>Regras de negócio</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>3.1 Produtos</h1><p>O método <code>calculaPreco()</code> retorna o preço final unitário sem modificar o preço base armazenado. Nas classes Produto, Cozinha e Dispositivo, o preço final corresponde ao preço base. As subclasses abaixo devem redefinir o método, aproveitando a implementação herdada quando pertinente.</p><table><thead><tr><th>Classe</th><th>Regra de cálculo</th></tr></thead><tbody><tr><td>Geladeira</td><td>Acrescentar 10% se a capacidade for maior ou igual a 400 litros.</td></tr><tr><td>Lavadora</td><td>Conceder 5% de desconto se a capacidade for maior ou igual a 12 kg.</td></tr><tr><td>Computador</td><td>Acrescentar R$ 300,00 se a resolução for maior ou igual a 2160 pixels verticais.</td></tr><tr><td>TV</td><td>Acrescentar 8% se for digital.</td></tr></tbody></table><p>Quando a condição não for atendida, retornar o preço base. O método <code>mostraInformacoes()</code> deverá exibir os dados comuns e específicos do produto, incluindo o preço final. Redefina-o nas subclasses que acrescentam atributos, mesmo quando não estiver repetido no diagrama.</p></section><section class="slide" id="tela-5"><div class="kicker"><span>Regras de negócio</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>3.2 Cliente, endereço e data</h1><p>Cliente deve apresentar nome e endereço completo. ClienteFisica deve acrescentar CPF e data de nascimento; ClienteJuridica, CNPJ e data de criação. As subclasses devem reaproveitar o comportamento da classe pai. A data deve ser exibida no formato dd/MM/aaaa. CPF e CNPJ são textos; não é necessário validar seus dígitos.</p></section><section class="slide" id="tela-6"><div class="kicker"><span>Regras de negócio</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>3.3 Item e venda</h1><ul><li>O preço total de um item é o preço final unitário do produto multiplicado pela quantidade (inteiro positivo).</li><li>Uma venda inicia com os dois campos de item vazios (<code>null</code>). <code>addItem(Item)</code> preenche a primeira posição disponível e retorna true; se as duas estiverem ocupadas ou o argumento for nulo, retorna false, sem alterar a venda.</li><li><code>pesquisaItem(int)</code> retorna o item da posição 1 ou 2; posição inválida ou vazia retorna null.</li><li><code>removeItem(int)</code> esvazia apenas a posição indicada; retorna true se havia item e false em caso contrário. Não deslocar o outro item.</li><li><code>calculaTotal()</code> recalcula os subtotais dos itens existentes e retorna a soma, armazenando-a em precoTotal. Posições vazias não contribuem para o total. Recalcular também após inclusão ou remoção bem-sucedida.</li><li><code>mostraVenda()</code> apresenta data, informações do cliente, produtos, quantidades, subtotais e total geral. Não acessar referências nulas.</li></ul></section><section class="slide" id="tela-7"><div class="kicker"><span>Instanciação</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Objetos a serem criados na classe Main</h1><p>Utilize exatamente os dados a seguir. Todos os valores monetários informados na tabela de produtos são preços base.</p><div class="scroll"><table><tr><th>Referência / Classe</th><th>Dados</th></tr><tr><td>geladeira : Geladeira</td><td>Frost Free 450; Brastemp; R$ 3.000,00; potência 150 W; capacidade 450 L</td></tr><tr><td>lavadora : Lavadora</td><td>Lavadora 12 kg; Electrolux; R$ 2.000,00; potência 600 W; capacidade 12 kg</td></tr><tr><td>computador : Computador</td><td>Desktop Pro; Dell; R$ 4.000,00; resolução 2160; processador Core i5</td></tr><tr><td>tv : TV</td><td>Smart TV 55; Samsung; R$ 2.500,00; resolução 1080; digital true</td></tr><tr><td>endereco1 : Endereco</td><td>Rua das Flores; Centro; 120</td></tr><tr><td>endereco2 : Endereco</td><td>Avenida Kennedy; São Cristóvão; 850</td></tr><tr><td>nascimento : Data</td><td>15/04/1995</td></tr><tr><td>criacao : Data</td><td>10/08/2018</td></tr><tr><td>dataVenda : Data</td><td>02/12/2026</td></tr><tr><td>cliente1 : ClienteFisica</td><td>Mariana Alves; endereco1; nascimento; CPF 123.456.789-00 (fictício)</td></tr><tr><td>cliente2 : ClienteJuridica</td><td>Tech Soluções Ltda.; endereco2; criacao; CNPJ 12.345.678/0001-00 (fictício)</td></tr><tr><td>itemGeladeira : Item</td><td>geladeira; quantidade 1</td></tr><tr><td>itemLavadora : Item</td><td>lavadora; quantidade 2</td></tr><tr><td>itemComputador : Item</td><td>computador; quantidade 2</td></tr><tr><td>itemTV : Item</td><td>tv; quantidade 1</td></tr><tr><td>venda1 : Venda</td><td>cliente1; dataVenda; item1 e item2 inicialmente nulos; precoTotal 0</td></tr><tr><td>venda2 : Venda</td><td>cliente2; dataVenda; item1 e item2 inicialmente nulos; precoTotal 0</td></tr></table></div></section><section class="slide" id="tela-8"><div class="kicker"><span>Implementação</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Operações obrigatórias no Main</h1><ol><li>Instancie todos os objetos da seção anterior, respeitando as dependências entre eles. Os totais dos itens devem ser calculados a partir dos produtos e quantidades.</li><li>Exiba as informações dos quatro produtos, com seus preços finais.</li><li>Exiba as informações dos dois clientes.</li><li>Adicione itemGeladeira e itemLavadora à venda1, nessa ordem. Exiba a venda completa.</li><li>Adicione itemComputador e itemTV à venda2, nessa ordem. Exiba a venda completa.</li><li>Consulte a posição 2 da venda1 e exiba as informações do produto encontrado e sua quantidade.</li><li>Remova o item da posição 1 da venda1. Exiba a venda atualizada e consulte a posição 1 para verificar que está vazia.</li><li>Reinsira itemGeladeira na venda1 e apresente novamente o total.</li><li>Tente adicionar itemGeladeira à venda1 novamente, quando ambas as posições estiverem ocupadas. Exiba o resultado da operação e confirme que o total permanece inalterado.</li><li>Tente consultar e remover a posição 3 da venda2. Exiba os retornos das operações e o total final de ambas as vendas.</li></ol></section><section class="slide" id="tela-9"><div class="kicker"><span>Requisitos</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Requisitos de implementação</h1><ul><li>Criar um arquivo Java para cada classe do diagrama e uma classe Main com o método main.</li><li>Implementar construtores parametrizados; utilizar super nos construtores das subclasses para inicializar atributos herdados.</li><li>Respeitar as visibilidades do diagrama. Implementar métodos de acesso quando necessários; não tornar atributos públicos.</li><li>Não duplicar atributos herdados nem repetir desnecessariamente métodos da classe pai.</li><li>Utilizar a anotação @Override nos métodos redefinidos. Não utilizar testes de tipo para decidir qual regra de preço aplicar.</li><li>Exibir valores monetários com duas casas decimais. Não atribuir diretamente valores calculados no Main.</li></ul></section><section class="slide" id="tela-10"><div class="kicker"><span>Entrega</span><span>Programação Orientada a Objetos · 2026/02</span></div><h1>Entrega</h1><p>Entregar o projeto Java completo, compilável e executável, com as 14 classes do domínio e a classe Main. A execução deve demonstrar todas as operações da seção 5, identificando cada cenário no console.</p></section></main><nav aria-label="Navegação"><button id="prev">← Anterior</button><span id="counter"></span><select id="jump" aria-label="Selecionar tela"></select><button id="next">Próxima →</button><button class="print" onclick="window.print()">Imprimir</button></nav><div class="progress" id="progress"></div><script>const slides=[...document.querySelectorAll(".slide")],prev=document.querySelector("#prev"),next=document.querySelector("#next"),jump=document.querySelector("#jump");let i=0;slides.forEach((s,j)=>jump.add(new Option((j+1)+" · "+s.querySelector("h1").textContent,j)));function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle("active",j===i));prev.disabled=i===0;next.disabled=i===slides.length-1;jump.value=i;document.querySelector("#counter").textContent=(i+1)+" / "+slides.length;document.querySelector("#progress").style.width=((i+1)/slides.length*100)+"%";history.replaceState(null,"","#tela-"+(i+1));window.scrollTo(0,0)}prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);jump.onchange=()=>show(+jump.value);window.addEventListener("keydown",e=>{if(["SELECT","BUTTON","INPUT"].includes(document.activeElement.tagName))return;if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();show(i+1)}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(i-1)}});window.addEventListener("hashchange",()=>show((+location.hash.replace("#tela-","")||1)-1));show((+location.hash.replace("#tela-","")||1)-1);</script></body></html>
