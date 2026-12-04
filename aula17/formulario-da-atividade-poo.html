@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prática IntelliJ - Herança</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
 </head>
 
 <body>
@@ -39,6 +39,7 @@
 
                     <label>
                         Aluno
+                        <input type="search" id="buscaAluno" placeholder="Digite parte do nome ou da matrícula..." aria-label="Filtrar alunos por nome ou matrícula" hidden>
                         <select id="alunoSelect" name="aluno" required>
                             <option value="">Selecione sua matrícula e nome...</option>
                             <option value="2026127TADS0001|Alan Cardoso Ferreira">2026127TADS0001 - Alan Cardoso Ferreira</option>
@@ -112,8 +113,14 @@
         </section>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+    <script src="script.js?v=20261204-1734"></script>
+    <dialog id="resultDialog" aria-labelledby="resultTitle">
+        <div id="resultIcon" aria-hidden="true"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultDetail"></p>
+        <form method="dialog"><button>Voltar à atividade</button></form>
+    </dialog>
 </body>
 
 </html>

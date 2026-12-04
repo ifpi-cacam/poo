@@ -360,3 +360,13 @@ button:disabled {
 
 /* Uma única informação de resumo para esta atividade. */
 .hero-panel { grid-template-columns: 1fr; }
+
+#resultDialog { width: min(480px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 12px; padding: 32px; text-align: center; color: var(--text); box-shadow: var(--shadow); }
+#resultDialog::backdrop { background: rgba(23,32,42,.55); }
+#resultIcon { margin: 0 auto 18px; width: 64px; height: 64px; border-radius: 50%; background: #e4f5ed; color: #087b57; display: grid; place-items: center; font-size: 36px; font-weight: bold; }
+#resultDialog[data-result="error"] #resultIcon { background: #fce8e6; color: #b3261e; }
+#resultDetail { color: var(--muted); overflow-wrap: anywhere; line-height: 1.5; margin-bottom: 24px; }
+
+/* Não aplicar as dimensões dos campos comuns ao input interno do Tom Select. */
+.ts-control input { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; outline: none; }
+#buscaAluno[hidden] { display: none !important; }
