@@ -1,126 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prática IntelliJ - Herança</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envio de respostas encerrado</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f5f7fa;
+      color: #263445;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 520px);
+      padding: 40px 32px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #e2e7ed;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px #26344512;
+    }
+    .icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0f0;
+      color: #c62828;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    p { margin: 0; font-size: clamp(18px, 4vw, 22px); font-weight: 600; }
+  </style>
 </head>
-
 <body>
-    <main class="page-shell">
-        <section class="hero">
-            <div class="hero-text">
-                <p class="eyebrow">Programação Orientada a Objetos</p>
-                <h1>Prática IntelliJ - Herança</h1>
-                <p>
-                    04/12/2026 — Envie o projeto Java desenvolvido na prática de herança no IntelliJ IDEA, compactado em um único arquivo ZIP.
-                </p>
-            </div>
-
-            <div class="hero-panel" aria-label="Resumo da entrega">
-                <div class="summary-item">
-                    <span class="panel-label">Formato aceito</span>
-                    <strong>.zip</strong>
-                    <span>1 arquivo por aluno</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="content-grid">
-            <div class="submission-panel">
-                <form id="trabalhoForm">
-                    <div class="section-heading">
-                        <p class="eyebrow">Identificação</p>
-                        <h2>Dados do aluno</h2>
-                    </div>
-
-                    <label>
-                        Aluno
-                        <input type="search" id="buscaAluno" placeholder="Digite parte do nome ou da matrícula..." aria-label="Filtrar alunos por nome ou matrícula" hidden>
-                        <select id="alunoSelect" name="aluno" required>
-                            <option value="">Selecione sua matrícula e nome...</option>
-                            <option value="2026127TADS0001|Alan Cardoso Ferreira">2026127TADS0001 - Alan Cardoso Ferreira</option>
-                            <option value="2026127TADS0002|Ana Clara Santos Cruz">2026127TADS0002 - Ana Clara Santos Cruz</option>
-                            <option value="2026127TADS0028|Andre Luis de Carvalho Filho">2026127TADS0028 - Andre Luis de Carvalho Filho</option>
-                            <option value="2026127TADS0037|Annaysla Teixeira Estevam Avelino">2026127TADS0037 - Annaysla Teixeira Estevam Avelino</option>
-                            <option value="2026127TADS0003|Antonio Mateus de Carvalho">2026127TADS0003 - Antonio Mateus de Carvalho</option>
-                            <option value="2026127TADS0031|Camila Rafaelly Soares Araujo">2026127TADS0031 - Camila Rafaelly Soares Araujo</option>
-                            <option value="2026127TADS0036|Carlos Daniel da Silva Rodrigues">2026127TADS0036 - Carlos Daniel da Silva Rodrigues</option>
-                            <option value="2026127TADS0004|Carlos Henrique de Araujo Sousa">2026127TADS0004 - Carlos Henrique de Araujo Sousa</option>
-                            <option value="2026127TADS0005|Carlos Jefferson Ferreira Fideles">2026127TADS0005 - Carlos Jefferson Ferreira Fideles</option>
-                            <option value="2026127TADS0038|Daniel da Silva Lima">2026127TADS0038 - Daniel da Silva Lima</option>
-                            <option value="2026127TADS0030|Daniel Pereira Leite">2026127TADS0030 - Daniel Pereira Leite</option>
-                            <option value="2026127TADS0007|Dyego Melo Nunes da Silva">2026127TADS0007 - Dyego Melo Nunes da Silva</option>
-                            <option value="2026127TADS0006|Elen Kelen Mesquita Ribeiro">2026127TADS0006 - Elen Kelen Mesquita Ribeiro</option>
-                            <option value="2026127TADS0029|Expedito Bruno da Silva Vieira">2026127TADS0029 - Expedito Bruno da Silva Vieira</option>
-                            <option value="2026127TADS0008|Fabricio Apolonio Ribeiro Junior">2026127TADS0008 - Fabricio Apolonio Ribeiro Junior</option>
-                            <option value="2026127TADS0009|Francisca Clarisse Araujo Borges">2026127TADS0009 - Francisca Clarisse Araujo Borges</option>
-                            <option value="2026127TADS0010|Francisco Antonio Saraiva Barros">2026127TADS0010 - Francisco Antonio Saraiva Barros</option>
-                            <option value="2026127TADS0011|Francisco Lima Evangelista">2026127TADS0011 - Francisco Lima Evangelista</option>
-                            <option value="2026127TADS0032|Francisco Welves do Vale Cruz">2026127TADS0032 - Francisco Welves do Vale Cruz</option>
-                            <option value="2026127TADS0012|Gabriel Sousa Ferreira">2026127TADS0012 - Gabriel Sousa Ferreira</option>
-                            <option value="2026127TADS0013|Jesse Pereira de Sousa">2026127TADS0013 - Jesse Pereira de Sousa</option>
-                            <option value="2026127TADS0014|Joao Rafael Neuton de Araujo">2026127TADS0014 - Joao Rafael Neuton de Araujo</option>
-                            <option value="2026127TADS0015|Jose Alves da Silva Junior">2026127TADS0015 - Jose Alves da Silva Junior</option>
-                            <option value="2026127TADS0016|Jose Leonardo Mendes e Silva">2026127TADS0016 - Jose Leonardo Mendes e Silva</option>
-                            <option value="2026127TADS0017|Kaua Felipo Freitas Silva">2026127TADS0017 - Kaua Felipo Freitas Silva</option>
-                            <option value="2026127TADS0018|Luan Marques de Carvalho">2026127TADS0018 - Luan Marques de Carvalho</option>
-                            <option value="2026127TADS0019|Luiz Filipe Lopes de Sousa">2026127TADS0019 - Luiz Filipe Lopes de Sousa</option>
-                            <option value="2026127TADS0033|Lusia Hidyoghania Sousa Santana">2026127TADS0033 - Lusia Hidyoghania Sousa Santana</option>
-                            <option value="2026127TADS0020|Marcos Idalino de Sousa Filho">2026127TADS0020 - Marcos Idalino de Sousa Filho</option>
-                            <option value="2026127TADS0034|Marcos Vinicius da Silva Lima">2026127TADS0034 - Marcos Vinicius da Silva Lima</option>
-                            <option value="2026127TADS0021|Marcus Vinicius Carvalho de Oliveira Araujo">2026127TADS0021 - Marcus Vinicius Carvalho de Oliveira Araujo</option>
-                            <option value="2026127TADS0027|Mateus Costa dos Santos">2026127TADS0027 - Mateus Costa dos Santos</option>
-                            <option value="2026127TADS0022|Pamela Chrys Martins de Oliveira Coelho">2026127TADS0022 - Pamela Chrys Martins de Oliveira Coelho</option>
-                            <option value="2026127TADS0023|Pedro Vitor Silva Sousa">2026127TADS0023 - Pedro Vitor Silva Sousa</option>
-                            <option value="2026127TADS0024|Ray Cruz Oliveira Marques">2026127TADS0024 - Ray Cruz Oliveira Marques</option>
-                            <option value="2026127TADS0035|Ray Rodrigues Rocha">2026127TADS0035 - Ray Rodrigues Rocha</option>
-                            <option value="2026127TADS0025|Rian Wallisson Alves Rodrigues">2026127TADS0025 - Rian Wallisson Alves Rodrigues</option>
-                            <option value="2026127TADS0026|Ronald Soares Campelo">2026127TADS0026 - Ronald Soares Campelo</option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Projeto IntelliJ (.zip)
-                        <input type="file" id="arquivoZip" name="arquivoZip" accept=".zip,application/zip" required>
-                    </label>
-
-                    <div class="notice">
-                        <strong>Antes de enviar:</strong>
-                        confira se o ZIP contém o projeto completo, incluindo os arquivos-fonte Java e as classes utilizadas nos testes. Limite: 45 MB.
-                    </div>
-
-                    <button type="submit" id="submitBtn">Enviar atividade</button>
-                    <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-
-            <aside class="instructions-panel">
-                <div class="section-heading">
-                    <p class="eyebrow">Orientações</p>
-                    <h2>Como preparar a entrega</h2>
-                </div>
-
-                <ol>
-                    <li>Confira o projeto de herança desenvolvido no IntelliJ IDEA.</li>
-                    <li>Compacte a pasta do projeto em formato ZIP.</li>
-                    <li>Selecione seu nome e envie o arquivo.</li>
-                </ol>
-            </aside>
-        </section>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
-    <script src="script.js?v=20261204-1734"></script>
-    <dialog id="resultDialog" aria-labelledby="resultTitle">
-        <div id="resultIcon" aria-hidden="true"></div>
-        <h2 id="resultTitle"></h2>
-        <p id="resultDetail"></p>
-        <form method="dialog"><button>Voltar à atividade</button></form>
-    </dialog>
+  <main role="alert" aria-live="polite">
+    <div class="icon" aria-hidden="true">!</div>
+    <p>Envio de respostas encerrado. Entre em contato com o professor</p>
+  </main>
 </body>
-
 </html>
